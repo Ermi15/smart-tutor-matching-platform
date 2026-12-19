@@ -1,0 +1,1 @@
+-- MySQL schema will be added after the team agrees on the ERD.
