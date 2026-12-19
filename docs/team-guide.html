@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Guide — Smart Tutor-Matching Platform</title>
+<style>
+  :root {
+    --navy: #0f2742;
+    --navy-soft: #36506d;
+    --accent: #0d9488;
+    --accent-dark: #0f766e;
+    --accent-bg: #ecfdf5;
+    --bg: #f6f8fa;
+    --card: #ffffff;
+    --border: #dde4ea;
+    --muted: #5b6b7b;
+    --warn-bg: #fffbeb;
+    --warn-border: #f2d98a;
+    --warn-text: #7a5a00;
+    --no-bg: #fef2f2;
+    --no-border: #f5c2c2;
+    --no-text: #9b1c1c;
+    --code-bg: #0f2742;
+    --code-text: #e6f1f5;
+    --shadow: 0 1px 2px rgba(15,39,66,.06), 0 4px 14px rgba(15,39,66,.05);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: #1d2b3a;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #14395f 100%);
+    color: #fff;
+    padding: 56px 0 48px;
+    border-bottom: 4px solid var(--accent);
+  }
+  header .eyebrow {
+    display: inline-block;
+    font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    color: #7ce8da; font-weight: 700; margin-bottom: 12px;
+  }
+  header h1 { margin: 0 0 12px; font-size: 2.3rem; line-height: 1.2; letter-spacing: -.01em; }
+  header p { margin: 0; max-width: 680px; color: #cfe0ee; font-size: 1.08rem; }
+
+  /* Nav */
+  nav { background: #fff; border-bottom: 1px solid var(--border); }
+  nav ul { list-style: none; margin: 0; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  nav a { color: var(--navy-soft); text-decoration: none; font-size: .9rem; font-weight: 600; }
+  nav a:hover { color: var(--accent-dark); text-decoration: underline; }
+
+  /* Sections */
+  section { padding: 44px 0 8px; }
+  h2 {
+    color: var(--navy); font-size: 1.6rem; margin: 0 0 6px; letter-spacing: -.01em;
+    display: flex; align-items: center; gap: 12px;
+  }
+  h2 .num {
+    flex: none; width: 34px; height: 34px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: .95rem;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  h3 { color: var(--navy); font-size: 1.1rem; margin: 26px 0 10px; }
+  .lead { color: var(--muted); margin: 0 0 22px; }
+  p { margin: 0 0 12px; }
+  code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    background: #e8eef3; color: var(--navy); padding: 1px 6px; border-radius: 4px; font-size: .88em;
+  }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 22px 24px; box-shadow: var(--shadow);
+  }
+  .grid { display: grid; gap: 18px; }
+  .grid.two { grid-template-columns: repeat(2, 1fr); }
+  .grid.three { grid-template-columns: repeat(3, 1fr); }
+
+  /* Callouts */
+  .note {
+    border-left: 4px solid var(--accent); background: var(--accent-bg);
+    padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 18px 0;
+  }
+  .note.warn { border-left-color: #d9a400; background: var(--warn-bg); color: var(--warn-text); }
+  .note strong { color: var(--navy); }
+  .note.warn strong { color: var(--warn-text); }
+
+  /* Lists */
+  ul.check, ul.cross { list-style: none; padding: 0; margin: 0; }
+  ul.check li, ul.cross li { position: relative; padding: 5px 0 5px 28px; }
+  ul.check li::before {
+    content: "✓"; position: absolute; left: 0; top: 5px; color: var(--accent-dark); font-weight: 800;
+  }
+  ul.cross li::before {
+    content: "✕"; position: absolute; left: 0; top: 5px; color: var(--no-text); font-weight: 800;
+  }
+  .card.out { background: var(--no-bg); border-color: var(--no-border); }
+  .card.out h3 { color: var(--no-text); margin-top: 0; }
+  .card.in h3 { margin-top: 0; }
+
+  /* Stack chips */
+  .stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+  .stack div {
+    background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--accent);
+    border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .stack small { display: block; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; font-weight: 700; }
+  .stack b { color: var(--navy); font-size: 1.02rem; }
+  .roles { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .pill {
+    background: var(--accent-bg); color: var(--accent-dark); border: 1px solid #b7ecd9;
+    border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: .9rem;
+  }
+
+  /* Folder tree */
+  .tree {
+    background: var(--code-bg); color: var(--code-text); border-radius: 12px;
+    padding: 20px 22px; overflow-x: auto; box-shadow: var(--shadow);
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: .86rem; line-height: 1.55; white-space: pre; margin: 0;
+  }
+  .tree .dir { color: #7ce8da; font-weight: 700; }
+  .tree .file { color: #cfe0ee; }
+  .tree .hl { color: #fbd36b; }
+  table.folders { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  table.folders th, table.folders td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.folders th { color: var(--navy); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; background: #f0f4f7; }
+  table.folders td:first-child { white-space: nowrap; }
+
+  /* Member cards */
+  .member {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    box-shadow: var(--shadow); padding: 20px 22px; border-top: 4px solid var(--accent);
+    display: flex; flex-direction: column;
+  }
+  .member .tag { font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-dark); }
+  .member h3 { margin: 2px 0 12px; font-size: 1.12rem; }
+  .member dl { margin: 0; }
+  .member dt { font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--navy-soft); margin-top: 10px; }
+  .member dd { margin: 2px 0 0; }
+  .member .branch { margin-top: auto; padding-top: 14px; }
+  .member .branch code { display: inline-block; background: var(--accent-bg); color: var(--accent-dark); border: 1px solid #b7ecd9; }
+  .member .extra { margin-top: 12px; font-size: .92rem; background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); border-radius: 8px; padding: 8px 12px; }
+
+  /* Dependencies */
+  .deps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .deps li {
+    background: #fff; border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow);
+    padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  }
+  .deps .from { font-weight: 700; color: var(--navy); }
+  .deps .arrow { color: var(--accent); font-weight: 800; font-size: 1.1rem; }
+  .deps .to { background: var(--accent-bg); color: var(--accent-dark); border-radius: 6px; padding: 2px 10px; font-weight: 700; font-size: .92rem; }
+  .deps .who { margin-left: auto; color: var(--muted); font-size: .85rem; }
+
+  /* Git steps */
+  ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; position: relative; }
+  ol.steps::before { content: ""; position: absolute; left: 19px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+  ol.steps > li { counter-increment: step; position: relative; padding: 0 0 26px 58px; }
+  ol.steps > li::before {
+    content: counter(step); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 5px var(--bg);
+  }
+  ol.steps h3 { margin: 6px 0 6px; }
+  pre.cmd {
+    background: var(--code-bg); color: var(--code-text); border-radius: 10px; padding: 14px 16px; margin: 10px 0 0;
+    overflow-x: auto; font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; font-size: .86rem; line-height: 1.6;
+  }
+  pre.cmd .c { color: #8fa9bd; }
+  .branches { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+  .branches code { background: var(--accent-bg); color: var(--accent-dark); border: 1px solid #b7ecd9; padding: 3px 10px; }
+
+  /* Rules */
+  .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .rule { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; box-shadow: var(--shadow); display: flex; gap: 12px; }
+  .rule .ico { flex: none; font-weight: 800; font-size: 1.1rem; }
+  .rule.never .ico { color: var(--no-text); }
+  .rule.always .ico { color: var(--accent-dark); }
+
+  footer { margin-top: 56px; padding: 28px 0 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: .9rem; text-align: center; }
+
+  @media (max-width: 780px) {
+    header { padding: 40px 0 34px; }
+    header h1 { font-size: 1.7rem; }
+    .grid.two, .grid.three, .stack, .rules { grid-template-columns: 1fr; }
+    .deps .who { margin-left: 0; width: 100%; }
+    table.folders td:first-child { white-space: normal; }
+    h2 { font-size: 1.35rem; }
+  }
+  @media print {
+    body { background: #fff; }
+    nav { display: none; }
+    section { padding-top: 24px; }
+    .card, .member, .deps li, .rule { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow">Team Guide · Software Engineering Project</span>
+    <h1>Smart Tutor-Matching Platform</h1>
+    <p>A web-based platform that helps learners discover, compare, and book verified tutors. Our initial target is exam-preparation tutoring in Addis Ababa, Ethiopia.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#scope">Scope</a></li>
+      <li><a href="#structure">Repository</a></li>
+      <li><a href="#team">Team roles</a></li>
+      <li><a href="#dependencies">Dependencies</a></li>
+      <li><a href="#workflow">GitHub workflow</a></li>
+      <li><a href="#rules">Rules</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 1. OVERVIEW -->
+  <section id="overview">
+    <h2><span class="num">1</span> Project overview</h2>
+    <p class="lead">Read this first. It tells you what we are building and with what.</p>
+
+    <div class="card">
+      <p>We are building a platform where <strong>learners</strong> can find tutors, compare them, and send booking requests; <strong>tutors</strong> can present their profile and manage their availability; and <strong>administrators</strong> can verify tutors before they are trusted on the platform.</p>
+      <h3 style="margin-top:18px">User roles</h3>
+      <div class="roles">
+        <span class="pill">Learner</span>
+        <span class="pill">Tutor</span>
+        <span class="pill">Administrator</span>
+      </div>
+    </div>
+
+    <h3>Technology stack</h3>
+    <div class="stack">
+      <div><small>Frontend</small><b>React + JavaScript (Vite)</b></div>
+      <div><small>Backend</small><b>Python + Flask REST API</b></div>
+      <div><small>Database</small><b>MySQL</b></div>
+    </div>
+  </section>
+
+  <!-- 2. SCOPE -->
+  <section id="scope">
+    <h2><span class="num">2</span> Project scope (Version 1)</h2>
+    <p class="lead">What we are building in V1, and what we are deliberately not building.</p>
+
+    <div class="grid two">
+      <div class="card in">
+        <h3>Core V1 functionality</h3>
+        <ul class="check">
+          <li>User registration, authentication and role-based access.</li>
+          <li>Tutor profiles and subject information.</li>
+          <li>Tutor search and filtering.</li>
+          <li>Weighted tutor matching.</li>
+          <li>Tutor verification by administrators.</li>
+          <li>Tutor availability and booking requests.</li>
+          <li>Booking acceptance and rejection.</li>
+          <li>Attendance records and learner confirmation.</li>
+          <li>Payment-status recording and commission calculation.</li>
+          <li>Booking-linked tutor reviews and ratings.</li>
+        </ul>
+      </div>
+      <div class="card out">
+        <h3>Outside V1 scope — do not build</h3>
+        <ul class="cross">
+          <li>AI-powered matching.</li>
+          <li>Automated payments, transfers or escrow.</li>
+          <li>Video conferencing.</li>
+          <li>Mobile applications.</li>
+          <li>Tutoring-center accounts.</li>
+          <li>Premium subscriptions or paid listings.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note"><strong>Note:</strong> Payments in V1 are <em>records only</em> (status and commission calculation). There is no payment gateway.</div>
+  </section>
+
+  <!-- 3. REPOSITORY -->
+  <section id="structure">
+    <h2><span class="num">3</span> Repository structure</h2>
+    <p class="lead">Where things belong. Use this as your map when deciding where to put your code.</p>
+
+    <div class="note warn"><strong>Important:</strong> This describes the <em>intended organization</em> of the project. It does not mean every file or feature already exists or is already implemented. Files fill up as we build.</div>
+
+<pre class="tree"><span class="dir">smart-tutor-matching-platform/</span>
+├── <span class="file">README.md</span>
+├── <span class="file">CONTRIBUTING.md</span>
+├── <span class="file">.gitignore</span>
+├── <span class="dir">frontend/</span>
+│   ├── <span class="file">index.html</span>
+│   ├── <span class="file">package.json</span>
+│   └── <span class="dir">src/</span>
+│       ├── <span class="file">App.jsx</span>
+│       ├── <span class="file">main.jsx</span>
+│       ├── <span class="dir">assets/</span>
+│       ├── <span class="dir">components/</span>     <span class="hl">← reusable UI pieces</span>
+│       ├── <span class="dir">pages/</span>          <span class="hl">← full screens</span>
+│       │   ├── <span class="dir">learner/</span>
+│       │   ├── <span class="dir">tutor/</span>
+│       │   └── <span class="dir">admin/</span>
+│       ├── <span class="dir">services/</span>       <span class="hl">← API communication</span>
+│       ├── <span class="dir">context/</span>        <span class="hl">← shared app state</span>
+│       └── <span class="dir">hooks/</span>
+├── <span class="dir">backend/</span>
+│   ├── <span class="dir">app/</span>
+│   │   ├── <span class="dir">routes/</span>         <span class="hl">← API endpoints</span>
+│   │   ├── <span class="dir">models/</span>         <span class="hl">← database models</span>
+│   │   ├── <span class="dir">services/</span>       <span class="hl">← business logic</span>
+│   │   └── <span class="dir">middleware/</span>     <span class="hl">← auth &amp; access control</span>
+│   ├── <span class="dir">tests/</span>
+│   ├── <span class="file">config.py</span>
+│   ├── <span class="file">run.py</span>
+│   └── <span class="file">requirements.txt</span>
+├── <span class="dir">database/</span>
+│   ├── <span class="file">schema.sql</span>
+│   └── <span class="file">seed.sql</span>
+├── <span class="dir">docs/</span>
+│   ├── <span class="dir">srs/</span>
+│   ├── <span class="dir">diagrams/</span>
+│   ├── <span class="dir">technical/</span>
+│   ├── <span class="dir">user-guide/</span>
+│   ├── <span class="dir">meeting-notes/</span>
+│   └── <span class="file">team-guide.html</span>
+└── <span class="dir">tests/</span>
+    └── <span class="dir">integration/</span></pre>
+
+    <h3>What belongs where</h3>
+    <div class="card" style="padding:8px 8px">
+      <table class="folders">
+        <thead><tr><th>Folder</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>frontend/src/pages/</code></td><td>Full pages / screens (split into <code>learner/</code>, <code>tutor/</code> and <code>admin/</code>).</td></tr>
+          <tr><td><code>frontend/src/components/</code></td><td>Reusable UI components shared between pages.</td></tr>
+          <tr><td><code>frontend/src/services/</code></td><td>Code that communicates with the backend API.</td></tr>
+          <tr><td><code>frontend/src/context/</code></td><td>Shared application state.</td></tr>
+          <tr><td><code>backend/app/routes/</code></td><td>API endpoints.</td></tr>
+          <tr><td><code>backend/app/models/</code></td><td>Database models and data structures.</td></tr>
+          <tr><td><code>backend/app/services/</code></td><td>Business logic.</td></tr>
+          <tr><td><code>backend/app/middleware/</code></td><td>Authentication and access-control middleware.</td></tr>
+          <tr><td><code>database/</code></td><td>SQL schema and development sample data.</td></tr>
+          <tr><td><code>docs/</code></td><td>Project documentation.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. TEAM -->
+  <section id="team">
+    <h2><span class="num">4</span> Proposed team allocation</h2>
+    <p class="lead">Eight members, eight features. Everyone writes real code, on both frontend and backend, for their own feature.</p>
+
+    <div class="note warn"><strong>These assignments are proposed and pending team confirmation.</strong> They are not final until we all agree. If you want to swap or adjust something, say so in the group chat.</div>
+
+    <div class="grid two" style="margin-top:22px">
+
+      <article class="member">
+        <span class="tag">Member 1</span>
+        <h3>Authentication &amp; User Management</h3>
+        <dl>
+          <dt>Frontend</dt><dd>Login, registration and role-based navigation.</dd>
+          <dt>Backend</dt><dd>Authentication, user accounts and access control.</dd>
+        </dl>
+        <div class="extra"><strong>Also:</strong> coordinate integration and help keep the repository consistent. This is a <strong>coding role</strong>, not a project-manager-only position.</div>
+        <div class="branch"><code>feature/auth-user-management</code></div>
+      </article>
+
+      <article class="member">
+        <span class="tag">Member 2</span>
+        <h3>Learner Interface &amp; Tutor Discovery</h3>
+        <dl>
+          <dt>Frontend</dt><dd>Learner dashboard, tutor listings, search and filters.</dd>
+          <dt>Backend</dt><dd>Tutor search and filtering endpoints.</dd>
+        </dl>
+        <div class="branch"><code>feature/learner-discovery</code></div>
+      </article>
+
+      <article class="member">
+        <span class="tag">Member 3</span>
+        <h3>Tutor Profile Management</h3>
+        <dl>
+          <dt>Frontend</dt><dd>Tutor dashboard and profile creation/editing.</dd>
+          <dt>Backend</dt><dd>Tutor profile CRUD, subjects, rates and teaching modes.</dd>
+        </dl>
+        <div class="branch"><code>feature/tutor-profiles</code></div>
+      </article>
+
+      <article class="member">
+        <span class="tag">Member 4</span>
+        <h3>Tutor Verification &amp; Administration</h3>
+        <dl>
+          <dt>Frontend</dt><dd>Admin dashboard and tutor document-review interface.</dd>
+          <dt>Backend</dt><dd>Document handling, tutor approval/rejection and account moderation.</dd>
+        </dl>
+        <div class="branch"><code>feature/tutor-verification</code></div>
+      </article>
+
+      <article class="member">
+        <span class="tag">Member 5</span>
+        <h3>Availability &amp; Booking</h3>
+        <dl>
+          <dt>Frontend</dt><dd>Availability interface, calendar and booking requests.</dd>
+          <dt>Backend</dt><dd>Availability management, booking creation and accept/decline operations.</dd>
+        </dl>
+        <div class="branch"><code>feature/booking-availability</code></div>
+      </article>
+
+      <article class="member">
+        <span class="tag">Member 6</span>
+        <h3>Weighted Matching Engine</h3>
+        <dl>
+          <dt>Frontend</dt><dd>Matching results and recommendations display.</dd>
+          <dt>Backend</dt><dd>Eligibility checks and weighted matching/scoring logic.</dd>
+        </dl>
+        <div class="branch"><code>feature/weighted-matching</code></div>
+      </article>
+
+      <article class="member">
+        <span class="tag">Member 7</span>
+        <h3>Attendance &amp; Payment Records</h3>
+        <dl>
+          <dt>Frontend</dt><dd>Attendance confirmation and payment-status interfaces.</dd>
+          <dt>Backend</dt><dd>Attendance records, learner confirmation, payment-status records and commission calculations.</dd>
+        </dl>
+        <div class="extra"><strong>Reminder:</strong> do <strong>not</strong> implement a payment gateway. V1 only records payment status.</div>
+        <div class="branch"><code>feature/attendance-payments</code></div>
+      </article>
+
+      <article class="member">
+        <span class="tag">Member 8</span>
+        <h3>Reviews &amp; Ratings</h3>
+        <dl>
+          <dt>Frontend</dt><dd>Rating forms and review display.</dd>
+          <dt>Backend</dt><dd>Review validation, storage, retrieval and booking-eligibility checks.</dd>
+        </dl>
+        <div class="branch"><code>feature/reviews-ratings</code></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 5. DEPENDENCIES -->
+  <section id="dependencies">
+    <h2><span class="num">5</span> Shared responsibilities &amp; dependencies</h2>
+    <p class="lead">Our features connect. Talk to the people your work depends on.</p>
+
+    <div class="card">
+      <h3 style="margin-top:0">Shared responsibilities</h3>
+      <ul class="check">
+        <li>Every member contributes to <strong>both frontend and backend</strong> for their assigned feature.</li>
+        <li>Each member identifies the <strong>database tables and API endpoints</strong> their own feature needs, then agrees on them with the team.</li>
+        <li>The <strong>database schema is coordinated first</strong>. Nobody edits it independently.</li>
+        <li>Member 1 coordinates integration but <strong>does not own everyone else's code</strong>.</li>
+        <li>Each feature owner <strong>tests and can explain</strong> their own contribution.</li>
+        <li>Everyone writes <strong>technical documentation</strong> for their own module.</li>
+      </ul>
+    </div>
+
+    <h3>Feature dependencies</h3>
+    <ul class="deps">
+      <li><span class="from">Matching</span><span class="arrow">needs →</span><span class="to">Tutor information</span><span class="to">Learner requirements</span><span class="to">Availability</span><span class="who">Members 6 · 3 · 2 · 5</span></li>
+      <li><span class="from">Tutor discovery</span><span class="arrow">needs →</span><span class="to">Tutor profiles</span><span class="to">Search endpoints</span><span class="who">Members 2 · 3</span></li>
+      <li><span class="from">Booking</span><span class="arrow">needs →</span><span class="to">Availability</span><span class="who">Member 5</span></li>
+      <li><span class="from">Attendance &amp; payment records</span><span class="arrow">need →</span><span class="to">Booking records</span><span class="who">Members 7 · 5</span></li>
+      <li><span class="from">Reviews</span><span class="arrow">need →</span><span class="to">Completed / eligible bookings</span><span class="who">Members 8 · 5 · 7</span></li>
+    </ul>
+
+    <div class="note"><strong>No guessing:</strong> API routes, database table names and technical decisions are <em>not decided yet</em>. Agree on them together before building on them.</div>
+  </section>
+
+  <!-- 6. WORKFLOW -->
+  <section id="workflow">
+    <h2><span class="num">6</span> GitHub collaboration workflow</h2>
+    <p class="lead">The repository is on GitHub. The <code>main</code> branch is protected by an active ruleset that requires pull requests before merging, so nobody can push straight to it.</p>
+
+    <div class="note warn"><strong>Before pushing your work:</strong> make sure you've accepted the GitHub collaborator invitation. Public visibility allows anyone to clone the repository, but pushing branches requires write access.</div>
+
+    <ol class="steps">
+      <li>
+        <h3>Clone the repository</h3>
+        <p>Do this once to get a local copy.</p>
+<pre class="cmd">git clone YOUR_REPOSITORY_URL
+cd smart-tutor-matching-platform</pre>
+      </li>
+
+      <li>
+        <h3>Create a feature branch</h3>
+        <p>Use a branch matching your assignment. Suggested names:</p>
+        <div class="branches">
+          <code>feature/auth-user-management</code>
+          <code>feature/learner-discovery</code>
+          <code>feature/tutor-profiles</code>
+          <code>feature/tutor-verification</code>
+          <code>feature/booking-availability</code>
+          <code>feature/weighted-matching</code>
+          <code>feature/attendance-payments</code>
+          <code>feature/reviews-ratings</code>
+        </div>
+        <p style="margin-top:12px">Example:</p>
+<pre class="cmd">git checkout -b feature/tutor-profiles</pre>
+      </li>
+
+      <li>
+        <h3>Work on your assigned feature</h3>
+        <p>Work inside the existing project structure. Avoid changing unrelated modules unless you really need to, and if you do, tell the owner first.</p>
+      </li>
+
+      <li>
+        <h3>Commit your changes</h3>
+        <p>Commit small and often, with a message that says what you did.</p>
+<pre class="cmd">git add .
+git commit -m "Add tutor profile management"</pre>
+      </li>
+
+      <li>
+        <h3>Push your branch</h3>
+<pre class="cmd">git push -u origin feature/tutor-profiles</pre>
+      </li>
+
+      <li>
+        <h3>Open a Pull Request</h3>
+        <p>On GitHub, open a PR that targets <code>main</code>. In the description, explain:</p>
+        <ul class="check" style="margin-top:6px">
+          <li>what you implemented,</li>
+          <li>what you tested,</li>
+          <li>any known issues.</li>
+        </ul>
+      </li>
+
+      <li>
+        <h3>Review and merge</h3>
+        <p>Have another member review your changes before merging. Although GitHub requires a pull request, independent review is also a team responsibility. Resolve the relevant comments and any conflicts first, then merge.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 7. RULES -->
+  <section id="rules">
+    <h2><span class="num">7</span> Collaboration rules &amp; final reminders</h2>
+    <p class="lead">Keep these in mind every day.</p>
+
+    <div class="rules">
+      <div class="rule never"><span class="ico">✕</span><div><strong>Never push directly to <code>main</code>.</strong> Always use a branch and a pull request.</div></div>
+      <div class="rule never"><span class="ico">✕</span><div><strong>Never commit passwords, API keys or <code>.env</code> files.</strong></div></div>
+      <div class="rule never"><span class="ico">✕</span><div><strong>Do not overwrite another member's work.</strong></div></div>
+      <div class="rule never"><span class="ico">✕</span><div><strong>Do not build anything outside V1 scope</strong> (see section 2).</div></div>
+      <div class="rule always"><span class="ico">✓</span><div><strong>Use meaningful commit messages.</strong> "Add tutor profile form" beats "update".</div></div>
+      <div class="rule always"><span class="ico">✓</span><div><strong>Pull the latest <code>main</code> before starting new work.</strong></div></div>
+      <div class="rule always"><span class="ico">✓</span><div><strong>Coordinate changes to shared files</strong> (like the database schema) with the team first.</div></div>
+      <div class="rule always"><span class="ico">✓</span><div><strong>Ask for help early.</strong> Experience levels differ and that is fine. Pair up if you are stuck.</div></div>
+    </div>
+
+    <div class="note" style="margin-top:22px">
+      <strong>Next steps:</strong> confirm your assignment in the group chat, clone the repository, create your branch, and identify the tables and endpoints your feature needs so we can agree on them together.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Smart Tutor-Matching Platform · Team Guide · Member assignments are proposed and pending team confirmation.</div>
+</footer>
+
+</body>
+</html>
